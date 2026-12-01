@@ -1,0 +1,65 @@
+[project]
+name = "spritecloud-assignment"
+version = "0.1.0"
+description = "UI (saucedemo.com) and API (dummyjson.com) test automation framework"
+requires-python = ">=3.14"
+dependencies = [
+    "allure-pytest>=2.16.2",
+    "httpx>=0.29.0",
+    "playwright>=1.65.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pytest>=9.2.0",
+    "pytest-playwright>=0.10.0",
+    "pytest-rerunfailures>=16.7",
+    "pytest-xdist>=3.8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "framework"
+
+[dependency-groups]
+dev = [
+    "prek>=0.6.0",
+    "ruff>=0.17.6",
+    "ty==0.0.115",  # beta (0.0.x): pinned exactly, diagnostics may change between releases
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # flake8-bugbear
+    "C4",       # flake8-comprehensions
+    "SIM",      # flake8-simplify
+    "RET",      # flake8-return
+    "ARG",      # unused arguments
+    "PTH",      # pathlib over os.path
+    "PT",       # pytest style
+    "PL",       # pylint (incl. PLR2004: no magic values in comparisons)
+    "T20",      # no print()
+    "ERA",      # no commented-out code
+    "RUF",      # ruff-specific
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR0913"]  # test functions may request many fixtures
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+[tool.ty.environment]
+python-version = "3.14"
