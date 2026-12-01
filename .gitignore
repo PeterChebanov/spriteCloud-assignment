@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local configuration (.env.example IS committed)
+.env
+.env.*
+!.env.example
+
+# Test artifacts and reports
+allure-results/
+allure-report/
+test-results/
+logs/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
