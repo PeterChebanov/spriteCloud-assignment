@@ -56,6 +56,7 @@ class HttpClient:
             started = time.perf_counter()
             response = self._client.send(request)
             duration_ms = (time.perf_counter() - started) * 1000
+            self._client.cookies.clear()
             _attach_response(response)
             logger.info(
                 "%s %s -> %s in %.0f ms", method, request.url, response.status_code, duration_ms
