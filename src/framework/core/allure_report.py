@@ -15,6 +15,10 @@ def attach_text(name: str, text: str) -> None:
     allure.attach(text, name=name, attachment_type=allure.attachment_type.TEXT)
 
 
+def attach_png(name: str, image: bytes) -> None:
+    allure.attach(image, name=name, attachment_type=allure.attachment_type.PNG)
+
+
 def record_actor(role: StrEnum, username: str, email: str | None = None) -> None:
     allure.dynamic.label(ACTOR_ROLE_LABEL, role.value)
     allure.dynamic.parameter("Role", role.value, excluded=True)
