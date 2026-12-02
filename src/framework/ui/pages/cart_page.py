@@ -1,6 +1,6 @@
-import allure
 from playwright.sync_api import Page
 
+from framework.core import report_step
 from framework.ui.components import CartList
 from framework.ui.pages.base_page import BasePage
 
@@ -14,5 +14,5 @@ class CartPage(BasePage):
         self._checkout_button = page.get_by_test_id("checkout")
 
     def check_out(self) -> None:
-        with allure.step("Proceed to checkout"):
+        with report_step("Proceed to checkout"):
             self._checkout_button.click()

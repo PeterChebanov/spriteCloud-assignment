@@ -1,8 +1,8 @@
 from enum import StrEnum
 
-import allure
 from playwright.sync_api import Page
 
+from framework.core import report_step
 from framework.ui.components import Header, InventoryItem
 from framework.ui.pages.base_page import BasePage
 
@@ -36,9 +36,9 @@ class InventoryPage(BasePage):
         return InventoryItem(self._items.filter(has=name_label))
 
     def add_to_cart(self, name: str) -> None:
-        with allure.step(f"Add '{name}' to the cart"):
+        with report_step(f"Add '{name}' to the cart"):
             self.item(name).add_to_cart()
 
     def sort_by(self, order: SortOrder) -> None:
-        with allure.step(f"Sort products by {order.value}"):
+        with report_step(f"Sort products by {order.value}"):
             self._sort_select.select_option(order.value)

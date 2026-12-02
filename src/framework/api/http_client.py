@@ -5,10 +5,9 @@ from http import HTTPMethod
 from types import TracebackType
 from typing import Self
 
-import allure
 import httpx
 
-from framework.core import attach_json, attach_text, mask_secrets
+from framework.core import attach_json, attach_text, mask_secrets, report_step
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +47,7 @@ class HttpClient:
         params: QueryParams | None = None,
         headers: Mapping[str, str] | None = None,
     ) -> httpx.Response:
-        with allure.step(f"{method} {path}"):
+        with report_step(f"{method} {path}"):
             request = self._client.build_request(
                 method, path, json=json, params=params, headers=headers
             )

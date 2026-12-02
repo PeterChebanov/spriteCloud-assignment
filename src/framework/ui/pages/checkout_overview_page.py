@@ -1,6 +1,6 @@
-import allure
 from playwright.sync_api import Page
 
+from framework.core import report_step
 from framework.domain import OrderSummary
 from framework.ui.components import CartList
 from framework.ui.pages.base_page import BasePage
@@ -26,5 +26,5 @@ class CheckoutOverviewPage(BasePage):
         )
 
     def finish(self) -> None:
-        with allure.step("Finish the order"):
+        with report_step("Finish the order"):
             self._finish_button.click()

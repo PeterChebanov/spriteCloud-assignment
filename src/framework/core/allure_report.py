@@ -1,9 +1,17 @@
 import json
+from contextlib import AbstractContextManager
 from enum import StrEnum
+from typing import cast
 
 import allure
 
 ACTOR_ROLE_LABEL = "role"
+
+
+def report_step(title: str) -> AbstractContextManager[None]:
+    # allure.step is declared through overloads that editors' type checkers resolve
+    # inconsistently; one explicit signature here keeps every caller type-safe.
+    return cast(AbstractContextManager[None], allure.step(title))
 
 
 def attach_json(name: str, payload: object) -> None:

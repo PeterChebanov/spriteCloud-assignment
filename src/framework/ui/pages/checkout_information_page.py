@@ -1,6 +1,6 @@
-import allure
 from playwright.sync_api import Page
 
+from framework.core import report_step
 from framework.domain import Customer
 from framework.ui.pages.base_page import BasePage
 
@@ -17,7 +17,7 @@ class CheckoutInformationPage(BasePage):
         self._continue_button = page.get_by_test_id("continue")
 
     def submit(self, customer: Customer) -> None:
-        with allure.step("Submit customer information"):
+        with report_step("Submit customer information"):
             self._first_name_input.fill(customer.first_name)
             self._last_name_input.fill(customer.last_name)
             self._postal_code_input.fill(customer.postal_code)
