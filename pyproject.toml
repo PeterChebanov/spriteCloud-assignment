@@ -56,7 +56,7 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["PLR0913"]  # test functions may request many fixtures
+"tests/**" = ["PLR0913", "PLR0917"]  # test functions may request many fixtures
 
 [tool.ruff.format]
 quote-style = "double"
