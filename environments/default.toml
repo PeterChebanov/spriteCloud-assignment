@@ -1,0 +1,24 @@
+# Profile of the public demo environment (selected by TEST_ENV=default, also the fallback).
+# A new environment = a sibling file, e.g. staging.toml, run with TEST_ENV=staging.
+environment = "default"
+
+[ui]
+base_url = "https://www.saucedemo.com"
+action_timeout_ms = 10_000
+navigation_timeout_ms = 30_000
+
+[ui.accounts.standard]
+username = "standard_user"
+
+[ui.accounts.locked_out]
+username = "locked_out_user"
+
+[api]
+base_url = "https://dummyjson.com"
+request_timeout_s = 15
+
+[api.accounts.customer]
+username = "emilys"
+
+[logging]
+level = "INFO"

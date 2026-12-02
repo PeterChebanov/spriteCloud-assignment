@@ -13,6 +13,7 @@ dependencies = [
     "pytest-playwright>=0.10.0",
     "pytest-rerunfailures>=16.7",
     "pytest-xdist>=3.8.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [build-system]
