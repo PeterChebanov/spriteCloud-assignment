@@ -64,6 +64,11 @@ docstring-code-format = true
 
 [tool.ty.environment]
 python-version = "3.14"
+python = ".venv"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
