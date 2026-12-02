@@ -2,6 +2,8 @@ import pytest
 
 from framework.core.secret_masking import MASK, mask_secrets
 
+pytestmark = pytest.mark.unit
+
 
 @pytest.mark.parametrize(
     "key", ["password", "accessToken", "refresh_token", "Authorization", "set-cookie"]

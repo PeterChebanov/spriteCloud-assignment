@@ -1,8 +1,11 @@
+import pytest
 from pydantic import SecretStr
 
 from framework.api.models import CartItemRequest, CreateCartRequest, LoginRequest
 
 PASSWORD = "s3cr3t"
+
+pytestmark = pytest.mark.unit
 
 
 def test_payload_uses_api_field_names_and_omits_unset_fields() -> None:

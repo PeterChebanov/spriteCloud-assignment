@@ -8,6 +8,8 @@ import pytest
 
 from framework.api.http_client import HttpClient
 
+pytestmark = pytest.mark.unit
+
 BASE_URL = "https://api.example.test"
 SECRET = "s3cr3t"
 
