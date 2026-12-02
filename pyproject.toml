@@ -67,7 +67,13 @@ python-version = "3.14"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--strict-markers", "--strict-config"]
+addopts = ["--strict-markers", "--strict-config", "--import-mode=importlib"]
+markers = [
+    "unit: fast tests without network",
+    "api: tests against dummyjson.com",
+    "ui: browser tests against saucedemo.com",
+    "negative: error paths",
+]
 # Capture every record; the framework logger level (settings.logging.level) decides what is emitted.
 log_level = "DEBUG"
 log_format = "%(asctime)s.%(msecs)03d | %(levelname)-8s | %(name)s | %(message)s"
