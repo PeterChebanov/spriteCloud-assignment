@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 3 * * *"   # nightly, 03:17 UTC: the shops under test can change without us
   workflow_dispatch:
 
 permissions:
@@ -57,7 +59,8 @@ jobs:
           API__ACCOUNTS__CUSTOMER__PASSWORD: ${{ secrets.API__ACCOUNTS__CUSTOMER__PASSWORD }}
 
       - name: Run the test suite
-        run: docker compose run --rm tests
+        # CI only: parallel run, and retries absorb network hiccups of the public shops
+        run: docker compose run --rm tests --numprocesses=auto --reruns=2 --reruns-delay=1
 
       - name: Upload Allure results
         if: ${{ !cancelled() }}
