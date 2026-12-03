@@ -7,12 +7,13 @@ on:
   schedule:
     - cron: "17 3 * * *"   # nightly, 03:17 UTC: the shops under test can change without us
   workflow_dispatch:
+  workflow_call:   # started by run-tests-command.yml
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
