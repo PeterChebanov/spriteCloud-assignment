@@ -1,12 +1,11 @@
 services:
   tests:
     build: .
-    env_file:
-      - path: .env
-        required: false     # in CI values come from environment variables
+    image: spritecloud-tests  # CI builds the image with layer caching under this name
+    env_file: .env            # passwords: a local copy of .env.example, or GitHub Secrets in CI
     environment:
       TEST_ENV: ${TEST_ENV:-default}
-    shm_size: 1gb           # Chromium crashes with Docker's default 64 MB /dev/shm
+    shm_size: 1gb             # Chromium crashes with Docker's default 64 MB /dev/shm
     init: true
     volumes:
       - ./allure-results:/app/allure-results

@@ -25,3 +25,72 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen
       - run: uv run prek run --all-files --show-diff-on-failure
+
+  tests:
+    name: Run tests in Docker
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+      - name: Build the test image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: spritecloud-tests
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Provide credentials from repository secrets
+        run: |
+          {
+            echo "UI__ACCOUNTS__STANDARD__PASSWORD=$UI__ACCOUNTS__STANDARD__PASSWORD"
+            echo "UI__ACCOUNTS__LOCKED_OUT__PASSWORD=$UI__ACCOUNTS__LOCKED_OUT__PASSWORD"
+            echo "API__ACCOUNTS__CUSTOMER__PASSWORD=$API__ACCOUNTS__CUSTOMER__PASSWORD"
+          } > .env
+        env:
+          UI__ACCOUNTS__STANDARD__PASSWORD: ${{ secrets.UI__ACCOUNTS__STANDARD__PASSWORD }}
+          UI__ACCOUNTS__LOCKED_OUT__PASSWORD: ${{ secrets.UI__ACCOUNTS__LOCKED_OUT__PASSWORD }}
+          API__ACCOUNTS__CUSTOMER__PASSWORD: ${{ secrets.API__ACCOUNTS__CUSTOMER__PASSWORD }}
+
+      - name: Run the test suite
+        run: docker compose run --rm tests
+
+      - name: Upload Allure results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-results
+          path: allure-results/
+          if-no-files-found: error
+
+  report:
+    name: Build the Allure report
+    needs: tests
+    # also after failed tests: that is when the report matters most
+    if: ${{ !cancelled() && needs.tests.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALLURE_VERSION: 3.33.0
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: allure-results
+          path: allure-results
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Generate the report
+        run: npx --yes "allure@$ALLURE_VERSION" generate allure-results
+
+      - name: Upload the report
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: allure-report/
