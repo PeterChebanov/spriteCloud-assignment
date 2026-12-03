@@ -15,10 +15,10 @@ concurrency:
 jobs:
   acknowledge:
     name: Acknowledge the command
-    # only the exact command, only in the issue a maintainer labelled for it
+    # only the command, only in the issue a maintainer labelled for it
     if: >-
       contains(github.event.issue.labels.*.name, 'run-tests')
-      && github.event.comment.body == '/run-tests'
+      && startsWith(github.event.comment.body, '/run-tests')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
