@@ -1,0 +1,51 @@
+name: Run tests command
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+# one command run at a time; a burst of comments queues one run instead of many
+concurrency:
+  group: run-tests-command
+  cancel-in-progress: false
+
+jobs:
+  acknowledge:
+    name: Acknowledge the command
+    # only the exact command, only in the issue a maintainer labelled for it
+    if: >-
+      contains(github.event.issue.labels.*.name, 'run-tests')
+      && github.event.comment.body == '/run-tests'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: React to the comment
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=rocket
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+
+      - name: Reply with a link to the run
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --body "Test run started for @$AUTHOR: $RUN_URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.comment.user.login }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  tests:
+    name: Tests
+    needs: acknowledge
+    uses: ./.github/workflows/tests.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
