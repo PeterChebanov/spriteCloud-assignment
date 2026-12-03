@@ -1,11 +1,13 @@
 # spriteCloud test automation assignment
 
 [![Tests](https://github.com/PeterChebanov/spriteCloud-assignment/actions/workflows/tests.yml/badge.svg)](https://github.com/PeterChebanov/spriteCloud-assignment/actions/workflows/tests.yml)
+[![Allure report](https://img.shields.io/badge/Allure_report-open-orange)](https://peterchebanov.github.io/spriteCloud-assignment/)
+[![Run tests](https://img.shields.io/badge/Run_tests-comment_%2Frun--tests-blue)](https://github.com/PeterChebanov/spriteCloud-assignment/issues/1)
 
 UI tests for [saucedemo.com](https://www.saucedemo.com) and API tests for [dummyjson.com](https://dummyjson.com).
 Python 3.14 · pytest · Playwright · httpx · pydantic · Allure.
 
-**Latest Allure report:** https://peterchebanov.github.io/spriteCloud-assignment/
+**Latest Allure report: [peterchebanov.github.io/spriteCloud-assignment](https://peterchebanov.github.io/spriteCloud-assignment/)**
 
 ## How to run
 
@@ -28,12 +30,12 @@ Raw results land in `allure-results/`. To view them as a report (needs Node.js):
 Since you are not collaborators of this repository, GitHub does not show you the *Run workflow* button.
 So I added a command you can post as an issue comment:
 
-1. Open [issue #1](https://github.com/PeterChebanov/spriteCloud-assignment/issues/1) and comment `/run-tests`.
+1. Open **[issue #1](https://github.com/PeterChebanov/spriteCloud-assignment/issues/1)** and comment `/run-tests`.
 2. Within ~10 seconds a 🚀 reaction and a reply with a link to the run appear.
-3. The run takes ~2 minutes; when it finishes, the latest report above is updated.
+3. The run takes ~2 minutes; when it finishes, the latest report above is updated. Find report here: https://peterchebanov.github.io/spriteCloud-assignment/
 
 The command works only in issues with the `run-tests` label and always runs the code from `main`.
-You can also browse [all previous runs](https://github.com/PeterChebanov/spriteCloud-assignment/actions):
+You can also browse **[all previous runs](https://github.com/PeterChebanov/spriteCloud-assignment/actions)**:
 the pipeline runs on every push to `main`, on pull requests and nightly.
 Each run keeps its own report as the `allure-report` artifact.
 
@@ -55,18 +57,23 @@ npx allure@3.33.0 generate allure-results && npx allure@3.33.0 open allure-repor
 
 ## What is tested
 
-| Area | Scenario | Key checks |
-|---|---|---|
-| UI | Checkout with 3 products | cart and overview list the same items and prices; subtotal, 8% tax and total; confirmation |
-| UI | Sort by name Z→A | selected option; names equal the initial list sorted in reverse |
-| UI | Failed login | locked-out user and wrong password: exact error, inputs marked, still on login page |
-| API | Login, current user | 200, both tokens are JWTs; `/auth/me` returns the same user |
-| API | Get a product | schema, catalog values, stock ⇔ availability status |
-| API | Cart for the logged-in user | 201, 3 products in order, prices from `/products`, line and cart totals |
-| API | Delete a cart | 200, `isDeleted`, recent `deletedOn`, rest of the cart unchanged |
-| API | Negative, 4 endpoints | wrong password 400, no token 401, unknown product 404, unknown user 404, exact bodies |
+35 tests: 4 UI, 9 API and 22 unit tests of the framework itself (secret masking, logging, HTTP client, models, price maths).
 
-Plus 22 unit tests of the framework itself (secret masking, logging, HTTP client, models, price maths).
+| Area | Test | Key checks |
+|---|---|---|
+| UI | Checkout with 3 products | cart badge; cart and overview list the same items and prices; subtotal, 8% tax and total; confirmation |
+| UI | Sort by name Z→A | selected option; names equal the initial list sorted in reverse |
+| UI | Locked-out user cannot log in | exact error; both inputs marked; still on the login page |
+| UI | Wrong password is rejected | exact error; both inputs marked; still on the login page |
+| API | Login returns tokens | 200; schema; username; both tokens are different JWTs |
+| API | Access token identifies the user | `/auth/me` returns the same user as the login |
+| API | Product matches the catalog | 200; schema; catalog values; stock ⇔ availability status |
+| API | Cart is created for the logged-in user | 201; 3 products in order; prices from `/products`; line and cart totals |
+| API | Deleted cart is marked as deleted | 200; `isDeleted`; recent `deletedOn`; rest of the cart unchanged |
+| API | Negative: wrong password | 400 with the exact error body |
+| API | Negative: no access token | 401 with the exact error body |
+| API | Negative: unknown product | 404 with the exact error body |
+| API | Negative: cart for an unknown user | 404 with the exact error body |
 
 ## Architecture
 
