@@ -45,7 +45,8 @@ jobs:
           load: true
           tags: spritecloud-tests
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # runs started by an issue comment get read-only cache access; a failed write is not a failed build
+          cache-to: type=gha,mode=max,ignore-error=true
 
       - name: Provide credentials from repository secrets
         run: |
